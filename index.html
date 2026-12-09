@@ -148,7 +148,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
   </div>
   <div class="tier" style="margin-top:14px"><h3>Others</h3><p class="note" style="margin:0 0 14px">Ask for a quote.</p>
     <div class="chips"><span>Custom base / mansion</span><span>Custom gang car</span><span>Custom gang rep</span><span>Custom gang skin</span><span>Billboard</span><span>Entrance banner</span><span>Exclusive shirt</span><span>Exclusive pants</span><span>Exclusive accessory</span></div></div>
-  <p class="note">All prices are in Philippine pesos (₱).</p>
+  <p class="note">Car skins by class: Everyday = Minimal, Sports &amp; JDM = Moderate, Luxury = Epic, Supercars = Fully custom.</p>
+  <p class="note" style="margin-top:4px">All prices are in Philippine pesos (₱).</p>
 </div></section>
 
 <style>
@@ -181,13 +182,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 </style>
 <section class="band" id="cars"><div class="wrap">
   <h2>Dominion Motors</h2>
-  <p class="lead">Pick any car, then choose a minimal, moderate, epic or fully custom skin for it. Tap a picture to see it bigger.</p>
+  <p class="lead">Each car class has its own skin tier: Everyday cars get Minimal skins, Sports &amp; JDM get Moderate, Luxury get Epic, and Supercars get Fully custom. Tap a picture to see it bigger.</p>
   <div class="tabs" role="tablist" id="ctabs">
     <button class="tab" role="tab" data-c="all" aria-selected="true">All</button>
-    <button class="tab" role="tab" data-c="Everyday" aria-selected="false">Everyday</button>
-    <button class="tab" role="tab" data-c="Sports" aria-selected="false">Sports &amp; JDM</button>
-    <button class="tab" role="tab" data-c="Luxury" aria-selected="false">Luxury</button>
-    <button class="tab" role="tab" data-c="Supercar" aria-selected="false">Supercars</button>
+    <button class="tab" role="tab" data-c="Everyday" aria-selected="false">Everyday · Minimal</button>
+    <button class="tab" role="tab" data-c="Sports" aria-selected="false">Sports &amp; JDM · Moderate</button>
+    <button class="tab" role="tab" data-c="Luxury" aria-selected="false">Luxury · Epic</button>
+    <button class="tab" role="tab" data-c="Supercar" aria-selected="false">Supercars · Fully custom</button>
     <input class="search" id="cq" type="search" placeholder="Search car" aria-label="Search car">
   </div>
   <div class="pickbar" id="pickbar" hidden></div>
@@ -199,6 +200,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .builder{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:28px}
 .fs{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:18px;align-content:start;align-self:start}
 label.f{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+select:disabled{opacity:1;color:var(--ink);cursor:default;background:#0b101b}
 select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-weight:600}
@@ -472,12 +474,15 @@ grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbx')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
+const CLASS_TIER={Everyday:'min',Sports:'mod',Luxury:'epic',Supercar:'custom'};
+const tierLabel=k=>k==='custom'?'Fully custom':T[k].name;
+const tierPrice=k=>k==='custom'?'₱1250+':'₱'+T[k].car;
 const CARS=[
 ["Toyota Vios","Sedan"],["Toyota Innova Zenix","MPV"],["Toyota Fortuner","SUV"],["Ford Everest","SUV"],["Isuzu D-Max","Pickup"],["Mitsubishi Xpander","MPV"],["Nissan Navara","Pickup"],["Mazda RX-7 FD","Sports"],["Nissan Skyline R34","JDM"],["Toyota Supra MK4","JDM"],["BMW M4 Competition","Performance"],["Audi RS7","Luxury sedan"],["Mercedes-AMG C63","Performance"],["Range Rover Vogue","Luxury SUV"],["Lexus LM 350","Luxury MPV"],["Cadillac CT5-V","Performance"],["Dodge Durango SRT","SUV"],["Jeep Wrangler Rubicon","Off-road"],["Chevrolet Camaro ZL1","Muscle"],["Lamborghini Aventador","Supercar"],
 ["Toyota Fortuner","SUV"],["Toyota Camry","Sedan"],["Toyota Hilux","Pickup"],["Mitsubishi Montero","SUV"],["Ford Ranger Raptor","Pickup"],["Nissan GT-R R35","Sports"],["Toyota Supra MK5","Sports"],["Honda Civic Type R","Sports"],["BMW M5 Competition","Performance"],["Mercedes-Benz G63 AMG","Luxury SUV"],["Lamborghini Huracán EVO","Supercar"],["Ferrari 488 GTB","Supercar"],["Porsche 911 GT3 RS","Sports"],["Dodge Charger SRT","Muscle"],["Dodge Challenger SRT","Muscle"],["Chevrolet Corvette C8","Sports"],["Range Rover Sport","Luxury SUV"],["Lexus LX 600","Luxury SUV"],["Cadillac Escalade","Luxury SUV"],["McLaren 720S","Supercar"],
 ["Lamborghini Aventador LP700-4","Supercar",1],["Lamborghini Huracán EVO","Supercar",1],["Ferrari 488 GTB","Supercar",1],["Ferrari F8 Tributo","Supercar",1],["McLaren 720S","Supercar",1],["McLaren P1","Supercar",1],["Porsche 911 GT3 RS (992)","Supercar",1],["Porsche 918 Spyder","Supercar",1],["Bugatti Chiron","Supercar",1],["Bugatti Veyron","Supercar",1],["Nissan GT-R R35 Nismo","Supercar",1],["Toyota Supra MK5 GR","Supercar",1],["BMW M8 Competition","Supercar",1],["BMW i8","Supercar",1],["Audi R8 V10","Supercar",1],["Audi RS7 Sportback","Supercar",1],["Chevrolet Corvette C8","Supercar",1],["Dodge Challenger SRT Hellcat","Supercar",1],["Ford Mustang Shelby GT500","Supercar",1],["Koenigsegg Jesko","Supercar",1]
 ].map((c,i)=>({n:c[0],t:c[1],free:!!c[2],img:`img/c${Math.floor(i/20)+1}_${String(i%20+1).padStart(2,'0')}.jpg`,thumb:`img/t/c${Math.floor(i/20)+1}_${String(i%20+1).padStart(2,'0')}.jpg`,
-  g:/Supercar/.test(c[1])?'Supercar':/Luxury/.test(c[1])?'Luxury':/Sports|JDM|Performance|Muscle/.test(c[1])?'Sports':'Everyday'}));
+  g:/Supercar/.test(c[1])?'Supercar':/Luxury/.test(c[1])?'Luxury':/Sports|JDM|Performance|Muscle/.test(c[1])?'Sports':'Everyday'})).map(c=>({...c,tk:CLASS_TIER[c.g]}));
 const cgrid=document.getElementById('cgrid'),cq=document.getElementById('cq'),carSel=document.getElementById('car');
 let cg='all',picked=null;
 const FALLBACK='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="#0a0e16"/><g fill="#2a3650" transform="translate(66 34) scale(4)"><rect x="0" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="2"/><rect x="5" y="1" width="1" height="2"/><rect x="2" y="3" width="1" height="2"/><rect x="4" y="3" width="1" height="2"/><rect x="3" y="5" width="1" height="2"/></g></svg>');
@@ -486,8 +491,8 @@ const drawBar=()=>{if(picked===null){pickbar.hidden=true;return}pickbar.hidden=f
 const crender=()=>{const f=cq.value.trim().toLowerCase();
   const h=CARS.map((c,i)=>({c,i})).filter(({c})=>(cg==='all'||c.g===cg)&&(c.n+' '+c.t).toLowerCase().includes(f)).map(({c,i})=>{const on=picked===i;
    return `<article class="card ccard${on?' sel':''}" data-i="${i}">
-   <button class="cimg" data-z="${i}" aria-label="View ${esc(c.n)} larger"><img src="${c.thumb}" alt="${esc(c.n)}" loading="lazy" decoding="async" width="560" height="350" onerror="this.onerror=null;this.src=FALLBACK">${c.free?'<span class="tagf">Free model</span>':''}</button>
-   <div class="cbody"><div class="ctype">${esc(c.t)}</div><h3 title="${esc(c.n)}">${esc(c.n)}</h3><div class="cfrom">Skins from <b>₱750</b></div>
+   <button class="cimg" data-z="${i}" aria-label="View ${esc(c.n)} larger"><img src="${c.thumb}" alt="${esc(c.n)}" loading="lazy" decoding="async" width="560" height="350" onerror="this.onerror=null;this.src=FALLBACK"></button>
+   <div class="cbody"><div class="ctype">${esc(c.t)}</div><h3 title="${esc(c.n)}">${esc(c.n)}</h3><div class="cfrom">${tierLabel(c.tk)} skin · <b>${tierPrice(c.tk)}</b></div>
    <button class="pick" data-p="${i}" aria-pressed="${on}">${on?'✓ Selected':'Pick this car'}</button></div></article>`}).join('');
   cgrid.innerHTML=h||'<p class="empty">No car matches that.</p>'};
 document.querySelectorAll('#ctabs .tab').forEach(b=>b.addEventListener('click',()=>{cg=b.dataset.c;
@@ -495,11 +500,11 @@ document.querySelectorAll('#ctabs .tab').forEach(b=>b.addEventListener('click',(
 cq.addEventListener('input',crender);
 carSel.innerHTML=CARS.map((c,i)=>`<option value="${i}">${esc(c.n)} · ${esc(c.t)}</option>`).join('');
 cgrid.addEventListener('click',e=>{
-  const z=e.target.closest('[data-z]');if(z){const c=CARS[+z.dataset.z];open(c.img,c.n,c.t+' · Car skins from ₱750');return}
+  const z=e.target.closest('[data-z]');if(z){const c=CARS[+z.dataset.z];open(c.img,c.n,c.t+' · '+tierLabel(c.tk)+' skin · '+tierPrice(c.tk));return}
   const p=e.target.closest('[data-p]');if(!p)return;
   const i=+p.dataset.p;
   if(picked===i){picked=null;crender();drawBar();return}
-  picked=i;carSel.value=i;setKind('car');drawBar()});
+  picked=i;carSel.value=i;setCarTier();setKind('car');calc();drawBar()});
 let lastCalc=null,drawT=0;
 const A=[['Custom SFX',150,'gun'],['Random SFX',100,'gun'],['Additional gun aura',100,'gun'],['Additional gun trail',50,'gun'],['Custom neon lights',150,'car'],['Custom wings',100,'car'],['Custom car sounds / rev',250,'car']];
 const sel=document.getElementById('skin'),ad=document.getElementById('addons');
@@ -511,7 +516,7 @@ const drawAddons=()=>{ad.innerHTML='<div style="font-size:14px;color:var(--mute)
   `<label class="chk"><input type="checkbox" data-a="${i}">${esc(a[0])}<em>+${a[1]}</em></label>`).join('')};
 const calc=()=>{
   const v=sel.value;let name,base,tier;
-  if(v==='custom'){name='Fully custom design';tier='Custom';base=kind==='gun'?1000:1250}
+  if(v==='custom'){name=kind==='car'?'Fully custom skin':'Fully custom design';tier='Fully custom';base=kind==='gun'?1000:1250}
   else if(kind==='car'){name=T[v].name+' skin';tier=T[v].name;base=T[v].car}
   else{const[k,i]=v.split(':');name=T[k].items[+i];tier=T[k].name;base=T[k].gun}
   const L=[[kind==='car'?`${CARS[+carSel.value].n} — ${name}`:`${name} (${tier}, gun)`,base]];
@@ -525,10 +530,11 @@ const calc=()=>{
   lastCalc={L,tot:tot+(v==='custom'?'+':''),meta,tier};queueDraw();
   return lastCalc;
 };
-function setKind(k){if(k!==kind){sel.innerHTML=k==='car'?carOpts:gunOpts}kind=k;document.querySelectorAll('#kind button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
+function setCarTier(){const c=CARS[+carSel.value];sel.innerHTML=`<option value="${c.tk}">${tierLabel(c.tk)} car skin (${esc(c.g==='Sports'?'Sports & JDM':c.g)} class)</option>`;sel.disabled=true}
+function setKind(k){if(k!==kind){if(k==='car')setCarTier();else{sel.innerHTML=gunOpts;sel.disabled=false}}kind=k;document.querySelectorAll('#kind button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
   document.getElementById('carf').hidden=k!=='car';drawAddons();calc();crender()}
 document.querySelectorAll('#kind button').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.k)));
-carSel.addEventListener('change',()=>{picked=+carSel.value;calc();crender();drawBar()});
+carSel.addEventListener('change',()=>{picked=+carSel.value;setCarTier();calc();crender();drawBar()});
 sel.addEventListener('change',calc);ad.addEventListener('change',calc);
 drawAddons();calc();crender();
 const userIn=document.getElementById('user'),hint=document.getElementById('userhint'),dlb=document.getElementById('dl'),ok=document.getElementById('ok'),rc=document.getElementById('rc');
