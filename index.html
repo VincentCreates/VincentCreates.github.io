@@ -37,11 +37,14 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
 .links a:hover{color:var(--ink);background:var(--panel)}
+.snd{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w{display:none}.snd[aria-pressed=false]{color:var(--mute)}
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}.brand{font-size:16px;flex:none}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.links a{padding:10px 7px;font-size:13px;white-space:nowrap}}
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 7 7"><use href="#vmark"/></svg>V Skins</a>
   <div class="links"><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a><a href="#pay">Pay</a><a href="#terms">Terms</a></div>
+  <button class="snd" id="snd" aria-pressed="true" aria-label="Sound on" title="Sound on/off"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 </div></nav>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -603,6 +606,74 @@ dlb.addEventListener('click',async()=>{
 
 document.getElementById('qrbtn').addEventListener('click',()=>open('img/gcash.jpg','GCash · Domi - Vin','0928 893 2532 · send your order image together with your GCash receipt to Vincent'));
 document.getElementById('copynum').addEventListener('click',async()=>{const m=document.getElementById('numok');try{await navigator.clipboard.writeText('09288932532');m.textContent='Copied'}catch(e){m.textContent='Number: 09288932532'}});
+/* ---------- sound: synthesized with Web Audio, no files ---------- */
+const SFX=(()=>{
+  let ctx=null,master=null,amb=null,on=true,started=false,last={};
+  try{on=localStorage.getItem('vsound')!=='off'}catch(e){}
+  const btn=document.getElementById('snd');
+  const paint=()=>{btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Sound on':'Sound off')};paint();
+  const init=()=>{if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    ctx=new AC();master=ctx.createGain();master.gain.value=on?1:0;
+    const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);return true};
+  const noiseBuf=()=>{const b=ctx.createBuffer(1,ctx.sampleRate*1.5,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+  let NB=null;const noise=()=>{NB=NB||noiseBuf();const n=ctx.createBufferSource();n.buffer=NB;return n};
+  const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)};
+  // background: slow dark synth pad with a soft pulse
+  const startAmb=()=>{if(amb||!ctx)return;const g=ctx.createGain();g.gain.value=0;g.connect(master);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.Q.value=4;lp.connect(g);
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+    const chords=[[110,164.8,220],[87.3,130.8,174.6],[130.8,196,261.6],[98,146.8,196]];
+    const oscs=[0,1,2].map(i=>{const o=ctx.createOscillator();o.type=i?'sawtooth':'triangle';o.detune.value=(i-1)*7;o.frequency.value=chords[0][i];o.connect(lp);o.start();return o});
+    const sub=ctx.createOscillator(),sg=ctx.createGain();sub.type='sine';sub.frequency.value=55;sg.gain.value=.5;sub.connect(sg);sg.connect(g);sub.start();
+    let ci=0;const step=()=>{ci=(ci+1)%chords.length;const t=ctx.currentTime;oscs.forEach((o,i)=>o.frequency.setTargetAtTime(chords[ci][i],t,1.2));sub.frequency.setTargetAtTime(chords[ci][0]/2,t,1.2)};
+    const iv=setInterval(step,8000);
+    // soft heartbeat pulse
+    const pulse=setInterval(()=>{if(!on||document.hidden)return;const t=ctx.currentTime,o=ctx.createOscillator(),pg=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);env(pg,t,.01,.05,.3);o.connect(pg);pg.connect(master);o.start(t);o.stop(t+.4)},2000);
+    g.gain.setTargetAtTime(.045,ctx.currentTime,2.5);amb={g,iv,pulse}};
+  const ready=()=>{if(!on)return false;if(!init())return false;if(ctx.state==='suspended')ctx.resume();return true};
+  const throttle=(k,ms)=>{const n=performance.now();if(last[k]&&n-last[k]<ms)return false;last[k]=n;return true};
+  // gun flip: fast airy whoosh with a metallic glint
+  const whoosh=(lo=600,hi=3200,dur=.16,vol=.18)=>{if(!ready())return;const t=ctx.currentTime,n=noise(),bp=ctx.createBiquadFilter(),g=ctx.createGain();bp.type='bandpass';bp.Q.value=1.4;
+    bp.frequency.setValueAtTime(lo,t);bp.frequency.exponentialRampToValueAtTime(hi,t+dur*.6);bp.frequency.exponentialRampToValueAtTime(lo*1.4,t+dur);env(g,t,.02,vol,dur);n.connect(bp);bp.connect(g);g.connect(master);n.start(t);n.stop(t+dur+.05)};
+  const glint=(f=2400,vol=.05)=>{const t=ctx.currentTime+.03,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+.12);env(g,t,.005,vol,.18);o.connect(g);g.connect(master);o.start(t);o.stop(t+.25)};
+  // gun cock: two sharp mechanical clacks
+  const clack=(t,f,vol)=>{const n=noise(),hp=ctx.createBiquadFilter(),g=ctx.createGain();hp.type='highpass';hp.frequency.value=f;env(g,t,.002,vol,.06);n.connect(hp);hp.connect(g);g.connect(master);n.start(t);n.stop(t+.09);
+    const o=ctx.createOscillator(),og=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f/2.2,t);o.frequency.exponentialRampToValueAtTime(f/5,t+.05);env(og,t,.001,vol*.35,.05);o.connect(og);og.connect(master);o.start(t);o.stop(t+.07)};
+  const cock=()=>{if(!ready())return;const t=ctx.currentTime;clack(t,2600,.35);clack(t+.11,1700,.42)};
+  // car: engine rev with turbo whistle
+  const rev=()=>{if(!ready())return;const t=ctx.currentTime,d=1.6;
+    const shaper=ctx.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*3.5)}shaper.curve=cv;
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1600,t+.55);lp.frequency.linearRampToValueAtTime(600,t+d);
+    const g=ctx.createGain();env(g,t,.05,.22,d);
+    [0,7,-5].forEach((det,i)=>{const o=ctx.createOscillator();o.type=i?'square':'sawtooth';o.detune.value=det;
+      o.frequency.setValueAtTime(48,t);o.frequency.exponentialRampToValueAtTime(150,t+.5);o.frequency.exponentialRampToValueAtTime(95,t+.75);o.frequency.exponentialRampToValueAtTime(130,t+1.0);o.frequency.exponentialRampToValueAtTime(42,t+d);
+      o.connect(shaper);o.start(t);o.stop(t+d+.1)});
+    shaper.connect(lp);lp.connect(g);g.connect(master);
+    const n=noise(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();bp.type='bandpass';bp.frequency.setValueAtTime(1800,t);bp.frequency.exponentialRampToValueAtTime(5200,t+.6);bp.Q.value=8;env(ng,t+.1,.25,.05,.9);n.connect(bp);bp.connect(ng);ng.connect(master);n.start(t);n.stop(t+d)};
+  const hum=()=>{if(!ready())return;const t=ctx.currentTime,o=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(55,t);o.frequency.exponentialRampToValueAtTime(80,t+.15);o.frequency.exponentialRampToValueAtTime(60,t+.35);lp.type='lowpass';lp.frequency.value=380;env(g,t,.03,.07,.35);o.connect(lp);lp.connect(g);g.connect(master);o.start(t);o.stop(t+.45)};
+  const chime=()=>{if(!ready())return;[659.3,987.8,1318.5].forEach((f,i)=>{const t=ctx.currentTime+i*.09,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;env(g,t,.01,.12,.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+.6)})};
+  const tick=()=>{if(!ready())return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(1400,t);o.frequency.exponentialRampToValueAtTime(700,t+.04);env(g,t,.002,.06,.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.07)};
+  // first interaction unlocks audio (browsers block sound before it)
+  const unlock=()=>{if(started)return;started=true;if(on&&init()){ctx.resume();startAmb()}};
+  ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,unlock,{once:false,passive:true,capture:true}));
+  btn.addEventListener('click',e=>{e.stopPropagation();on=!on;paint();try{localStorage.setItem('vsound',on?'on':'off')}catch(_){}
+    if(on){init();ctx.resume();started=true;startAmb();master.gain.setTargetAtTime(1,ctx.currentTime,.1);tick()}else if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,.1)}});
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+  return{gunHover(){if(throttle('gh',90)){whoosh();if(ctx&&on)glint(2200+Math.random()*900)}},gunPick(){whoosh(900,4200,.12,.14);cock()},
+    carHover(){if(throttle('ch',140))hum()},carPick:rev,done:chime,tick:()=>throttle('tk',60)&&tick(),swipe(){if(throttle('sw',80))whoosh(400,2000,.22,.12)}};
+})();
+// hook sounds to the page
+let _lastG=null,_lastC=null;
+document.getElementById('grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(c&&c!==_lastG){_lastG=c;if(e.pointerType==='mouse')SFX.gunHover()}});
+document.getElementById('grid').addEventListener('pointerleave',()=>{_lastG=null});
+document.getElementById('grid').addEventListener('click',e=>{if(e.target.closest('.card'))SFX.gunPick()},true);
+document.querySelectorAll('#skins .tab').forEach(b=>b.addEventListener('click',()=>SFX.swipe()));
+document.getElementById('cgrid').addEventListener('pointerover',e=>{const c=e.target.closest('.ccard');if(c&&c!==_lastC){_lastC=c;if(e.pointerType==='mouse')SFX.carHover()}});
+document.getElementById('cgrid').addEventListener('pointerleave',()=>{_lastC=null});
+document.getElementById('cgrid').addEventListener('click',e=>{if(e.target.closest('.pick,.cimg'))SFX.carPick()},true);
+document.querySelectorAll('#ctabs .tab,#kind button').forEach(b=>b.addEventListener('click',()=>SFX.swipe()));
+document.getElementById('dl').addEventListener('click',()=>{if(UOK(userIn.value.trim()))setTimeout(SFX.done,250)},true);
+document.querySelectorAll('.links a,.btn,#addons,.dc,#copynum').forEach(el=>el.addEventListener('click',()=>SFX.tick()));
 }
 </script>
 </body>
