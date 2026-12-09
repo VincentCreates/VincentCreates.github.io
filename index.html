@@ -43,7 +43,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 7 7"><use href="#vmark"/></svg>V Skins</a>
-  <div class="links"><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a><a href="#pay">Pay</a><a href="#terms">Terms</a></div>
+  <div class="links"><a href="#how">How to order</a><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a><a href="#pay">Pay</a><a href="#terms">Terms</a></div>
   <button class="snd" id="snd" aria-pressed="true" aria-label="Sound on" title="Sound on/off"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 </div></nav>
 
@@ -88,6 +88,32 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
       <rect x="3" y="5" width="1" height="2" style="animation-delay:.3s"/></g></svg>
   </div>
 </div></header>
+
+<style>
+.how{background:#0b101b;border-bottom:1px solid var(--line);padding-block:clamp(28px,4vw,44px)}
+.how h2{font-size:clamp(24px,3vw,32px)}
+.how-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px;counter-reset:h}
+.how-s{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+@media(hover:hover){.how-s:hover{border-color:#4a5d82;transform:translateY(-2px)}}
+.how-s+.how-s::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:1px;background:#33425e}
+.how-n{position:absolute;top:14px;right:16px;font:700 28px "Chakra Petch",sans-serif;color:#1f2a3f}
+.how-i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#07090d;margin-bottom:6px}
+.how-s b{font:600 17px/1.25 "Chakra Petch",Inter,sans-serif}
+.how-t{color:var(--mute);font-size:14px;line-height:1.45}
+.how-go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--acc)}
+.how-s.dc3 .how-i{background:#5865f2;color:#fff}
+@media(max-width:900px){.how-row{grid-template-columns:repeat(2,minmax(0,1fr))}.how-s+.how-s::before{display:none}}
+@media(max-width:400px){.how-s{padding:14px}.how-t{font-size:13px}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <h2>How to order</h2>
+  <div class="how-row">
+    <a class="how-s" href="#skins"><span class="how-n">1</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Pick a skin or car</b><span class="how-t">Browse gun skins or choose a car. Each car class has its own skin tier.</span><span class="how-go">Browse skins →</span></a>
+    <a class="how-s" href="#order"><span class="how-n">2</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Download your order</b><span class="how-t">Add extras, type your Roblox username and download your order image.</span><span class="how-go">Build order →</span></a>
+    <a class="how-s" href="#pay"><span class="how-n">3</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Pay with GCash</b><span class="how-t">Scan the QR code or send to 0928 893 2532. Keep your receipt.</span><span class="how-go">Pay now →</span></a>
+    <a class="how-s dc3" href="https://discord.com/users/1025787699803734157" target="_blank" rel="noopener"><span class="how-n">4</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 5l-5 15-3-6-8-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 14 8-9" stroke="currentColor" stroke-width="1.8"/></svg></span><b>Send to Vincent</b><span class="how-t">Message your order image and GCash receipt together on Discord.</span><span class="how-go">Open Discord →</span></a>
+  </div>
+</div></section>
 
 <style>
 .tabs{display:flex;gap:8px;margin:28px 0 20px;flex-wrap:wrap;align-items:center}
