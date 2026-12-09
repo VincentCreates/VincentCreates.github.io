@@ -41,7 +41,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 7 7"><use href="#vmark"/></svg>V Skins</a>
-  <div class="links"><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a><a href="#pay">Pay</a></div>
+  <div class="links"><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a><a href="#pay">Pay</a><a href="#terms">Terms</a></div>
 </div></nav>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -72,7 +72,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <h1>Custom gun &amp; car skins for Dominion City RP</h1>
-    <p>Minimal, moderate and epic gun skins, car skins, gang gear and fully custom work — all made by V.</p>
+    <p>Minimal, moderate and epic gun skins, car skins, gang gear and fully custom work — all made by Vincent.</p>
     <div class="cta"><a class="btn pri" href="#skins">Browse skins</a><a class="btn" href="#prices">See prices</a></div>
     <div class="stats"><div><b>65</b><span>gun skins</span></div><div><b>3</b><span>design tiers</span></div><div><b>60</b><span>cars to pick</span></div></div>
   </div>
@@ -228,7 +228,7 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
 </style>
 <section class="band" id="order"><div class="wrap">
   <h2>Build your order</h2>
-  <p class="lead">Enter your Roblox username, choose a skin and add-ons, then download your order as an image and send it to V.</p>
+  <p class="lead">Enter your Roblox username, choose a skin and add-ons, then download your order as an image and send it to Vincent.</p>
   <div class="builder">
     <div class="fs">
       <div class="seg" id="kind"><button aria-pressed="true" data-k="gun">Gun</button><button aria-pressed="false" data-k="car">Car</button></div>
@@ -242,10 +242,10 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
       <ul id="lines" hidden></ul>
       <div class="prev"><canvas id="rc" width="1080" height="1350" aria-label="Order image preview"></canvas></div>
       <label class="f uf">Your Roblox username<input id="user" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="e.g. Builderman_99" aria-describedby="userhint"></label>
-      <div class="hint" id="userhint">Goes on your order image so V knows who to send the skin to.</div>
+      <div class="hint" id="userhint">Goes on your order image so Vincent knows who to send the skin to.</div>
       <div class="ok" id="ok" aria-live="polite"></div>
       <button class="btn" id="dl">Download order image</button>
-      <div style="font-size:13px;color:#5a6273">Next: pay by <a href="#pay" style="color:#0b5bd3">GCash</a>, then send this image <b>together with your GCash receipt</b> to V.</div>
+      <div style="font-size:13px;color:#5a6273">Next: pay by <a href="#pay" style="color:#0b5bd3">GCash</a>, then send this image <b>together with your GCash receipt</b> to Vincent.</div>
     </div>
   </div>
 </div></section>
@@ -283,14 +283,141 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
         <li><b>Download your order image</b><p>Build your order above, type your Roblox username and press Download order image.</p></li>
         <li><b>Pay by GCash</b><p>Scan the QR code, or send to this number:</p>
           <div class="num"><span>0928 893 2532</span><button id="copynum">Copy number</button><small id="numok" aria-live="polite" style="color:var(--acc)"></small></div></li>
-        <li><b>Send both images to V</b><p>Send your order image and your GCash receipt together so V can confirm your order.</p></li>
+        <li><b>Send both images to Vincent</b><p>Send your order image and your GCash receipt together so Vincent can confirm your order.</p></li>
       </ol>
       <div class="remind" role="note">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#07090d"/><rect x="11" y="6" width="2" height="8" rx="1" fill="#fff"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#fff"/></svg>
-        <div><b>Reminder: send your order image together with your GCash receipt</b><p>Orders without both images can't be confirmed. Make sure the receipt amount matches your order total.</p></div>
+        <div><b>Reminder: send your order image together with your GCash receipt</b><p>Orders without both images can't be confirmed. Make sure the receipt amount matches your order total. By paying, you agree to the <a href="#terms" style="color:#0b5bd3">Donation Agreement &amp; Terms</a>.</p></div>
       </div>
     </div>
   </div>
+</div></section>
+
+<style>
+#terms{background:#07090d;border-top:1px solid var(--line)}
+.doc{max-width:820px;margin:28px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,44px)}
+.doc h3{font:600 20px/1.25 "Chakra Petch",Inter,sans-serif;margin:30px 0 10px;color:#fff}
+.doc h3:first-of-type{margin-top:8px}
+.doc p,.doc li{color:#c9d2e3;font-size:15.5px;line-height:1.65}
+.doc p{margin:0 0 12px}
+.doc ul{margin:0 0 14px;padding-left:20px}
+.doc li{margin:4px 0}
+.doc b{color:#fff}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.doc .notice{border:1px solid #33425e;background:#0b101b;border-radius:12px;padding:12px 16px;color:#fff;margin-bottom:22px}
+.termshead{text-align:center}
+.termshead .lead{margin:12px auto 0}
+</style>
+<section class="band" id="terms"><div class="wrap">
+  <div class="termshead"><h2>Dominion City Official Donation Agreement &amp; Terms of Contribution</h2>
+  </div>
+  <article class="doc">
+<p class="notice"><b>PLEASE READ THIS AGREEMENT CAREFULLY BEFORE SUBMITTING ANY DONATION.</b></p>
+<h3>1. PURPOSE OF DONATIONS</h3>
+<p>All contributions, payments, and donations made to <b>Dominion City</b> are considered voluntary financial contributions intended to support the continued development, operation, maintenance, and improvement of the server.</p>
+<p>These contributions help fund various development-related expenses, including but not limited to server maintenance, custom content creation, asset integration, game optimization, security improvements, and other services necessary to maintain and enhance the overall player experience.</p>
+<p>Donations may also support the acquisition, development, customization, and implementation of digital assets, such as:</p>
+<ul>
+<li>Custom firearm models, gun skins, and weapon textures.</li>
+<li>Custom vehicles, car models, and vehicle liveries.</li>
+<li>Clothing, accessories, character models, and other cosmetic items.</li>
+<li>Custom maps, buildings, interiors, and environmental assets.</li>
+<li>Exclusive digital content, graphics, and server-related resources.</li>
+<li>Other approved modifications and development materials.</li>
+</ul>
+<p>By contributing, donors acknowledge that their donations are intended to support the overall growth and development of Dominion City.</p>
+<h3>2. VOLUNTARY NATURE OF DONATIONS</h3>
+<p>All donations are strictly voluntary. No individual is required to make a financial contribution to participate in, access, or enjoy the general services and activities of Dominion City, unless a specific optional feature or arrangement has been clearly communicated by management.</p>
+<p>A donation should not be interpreted as an investment, purchase of ownership, partnership, or financial agreement with Dominion City or its management.</p>
+<p>Donors understand that their contributions do not grant them authority over server operations, management decisions, development priorities, staff appointments, or administrative policies.</p>
+<h3>3. CUSTOM ASSET SUBMISSION AND APPROVAL</h3>
+<p>Donors who wish to contribute custom digital assets, including but not limited to gun skins, vehicle skins, models, textures, clothing, and other modifications, must submit their materials for official management review.</p>
+<p>All submitted assets are subject to inspection, verification, testing, and approval before they can be integrated into the server.</p>
+<p>Dominion City management reserves the right to:</p>
+<ul>
+<li>Approve or reject any submitted asset at its sole discretion.</li>
+<li>Request modifications, corrections, or adjustments before approval.</li>
+<li>Reject assets that are incompatible with the server&#x27;s technical requirements.</li>
+<li>Decline assets that violate server rules, community standards, or applicable intellectual property rights.</li>
+<li>Remove or disable previously integrated assets when necessary.</li>
+<li>Refuse assets that negatively affect server performance, balance, security, or gameplay quality.</li>
+</ul>
+<p><b>Submitting an asset or making a donation does not automatically guarantee approval, implementation, exclusivity, or permanent availability.</b></p>
+<h3>4. NON-REFUNDABLE DONATION POLICY</h3>
+<p>All donations made to Dominion City are generally considered <b>NON-REFUNDABLE</b>.</p>
+<p>Once a contribution has been voluntarily submitted and received, donors acknowledge that the funds may already have been allocated toward server expenses, development costs, asset acquisition, maintenance, or other operational requirements.</p>
+<p>Refunds will not ordinarily be provided under circumstances including, but not limited to:</p>
+<ul>
+<li>A submitted asset being rejected by management.</li>
+<li>Delays in asset integration or development.</li>
+<li>Changes to server features, content, or development priorities.</li>
+<li>Removal, replacement, or modification of previously approved assets.</li>
+<li>A donor changing their mind after submitting a contribution.</li>
+<li>A donor voluntarily leaving the server or losing interest in the community.</li>
+<li>Disagreements with management decisions or server policies.</li>
+</ul>
+<p>However, this policy does not override any refund rights or obligations required under applicable law.</p>
+<p>Donors are strongly encouraged to review all arrangements and clarify any expectations with authorized management representatives before making a contribution.</p>
+<h3>5. OWNERSHIP AND INTELLECTUAL PROPERTY</h3>
+<p>All donors and contributors must ensure that any asset they submit is legally obtained, properly licensed, personally created, or otherwise authorized for use and integration into Dominion City.</p>
+<p>The unauthorized redistribution, resale, leaking, copying, modification, or public release of another creator&#x27;s protected assets without proper authorization is strictly prohibited.</p>
+<p>No individual may falsely claim ownership, authorship, or exclusive rights over assets created or owned by another person.</p>
+<p>Furthermore, making a donation does not automatically transfer ownership or intellectual property rights to the donor, nor does it grant the donor exclusive control over any asset integrated into the server.</p>
+<p>Any ownership, licensing, usage permissions, or special arrangements concerning submitted assets must be explicitly discussed and confirmed with management.</p>
+<h3>6. DONOR PRIVILEGES AND LIMITATIONS</h3>
+<p>Any privileges, recognition, benefits, or special arrangements associated with a donation must be clearly communicated and approved by authorized Dominion City management.</p>
+<p>Donations do not automatically grant:</p>
+<ul>
+<li>Administrative or moderation permissions.</li>
+<li>Immunity from server rules or disciplinary action.</li>
+<li>Authority to issue instructions to staff members.</li>
+<li>Control over development decisions or server operations.</li>
+<li>Permanent access to specific digital assets.</li>
+<li>Guaranteed priority over other contributors or players.</li>
+</ul>
+<p>All donors remain subject to the same applicable community guidelines, server regulations, and disciplinary procedures.</p>
+<p>No donation amount, regardless of its value, places an individual above the rules of Dominion City.</p>
+<h3>7. FRAUDULENT ACTIVITIES AND MISREPRESENTATION</h3>
+<p>Dominion City maintains a strict policy against fraudulent transactions, deceptive donation claims, payment manipulation, impersonation, unauthorized chargebacks, and other dishonest activities.</p>
+<p>The following actions are strictly prohibited:</p>
+<ul>
+<li>Submitting fraudulent or unauthorized payment confirmations.</li>
+<li>Falsifying donation receipts or transaction records.</li>
+<li>Misrepresenting the amount or purpose of a contribution.</li>
+<li>Attempting to obtain benefits through deceptive transactions.</li>
+<li>Using another individual&#x27;s payment information without authorization.</li>
+<li>Conducting unauthorized chargebacks after receiving agreed benefits.</li>
+<li>Falsely claiming to be an authorized representative of Dominion City.</li>
+<li>Exploiting donation arrangements for personal or financial gain.</li>
+</ul>
+<p>Any individual found engaging in fraudulent activities may face disciplinary action, including the immediate revocation of donation-related privileges, removal of submitted content, permanent blacklisting, and permanent exclusion from Dominion City.</p>
+<p>Management reserves the right to review relevant transaction records and supporting evidence when investigating suspected fraudulent activity.</p>
+<h3>8. MANAGEMENT AUTHORITY AND FINAL DECISIONS</h3>
+<p>Dominion City management retains the authority to oversee all donation-related matters, including financial contribution arrangements, asset submissions, content approvals, and the implementation or removal of digital materials.</p>
+<p>Management decisions will be guided by the server&#x27;s operational requirements, technical limitations, community standards, and overall development objectives.</p>
+<p>No donor or contributor may demand that management approve, integrate, retain, or prioritize an asset solely because a financial contribution has been made.</p>
+<p>Management also reserves the right to revise, suspend, or discontinue donation-related arrangements when necessary to protect the interests, security, and sustainability of the community.</p>
+<p>Any disputes or concerns regarding donations must be raised through the appropriate official communication channels rather than through public arguments, harassment, threats, or unauthorized announcements.</p>
+<h3>9. ACKNOWLEDGMENT AND ACCEPTANCE</h3>
+<p>By proceeding with a donation, submitting an asset, or participating in any donation-related arrangement, the individual acknowledges that they have read, understood, and agreed to the terms and conditions outlined in this agreement.</p>
+<p>The donor confirms that:</p>
+<ul>
+<li>Their contribution is voluntary.</li>
+<li>They understand the general non-refundable nature of donations, subject to applicable law.</li>
+<li>They acknowledge that asset approval and integration are not guaranteed.</li>
+<li>They will respect the intellectual property and ownership rights of other creators.</li>
+<li>They will not engage in fraudulent, deceptive, or unauthorized activities.</li>
+<li>They understand that all donors remain subject to Dominion City&#x27;s rules and management authority.</li>
+</ul>
+<p>Failure to comply with these terms may result in the rejection or removal of submitted assets, revocation of privileges, suspension, permanent blacklisting, or other appropriate disciplinary measures.</p>
+<hr>
+<p><b>FINAL NOTICE</b></p>
+<p>Dominion City appreciates every individual who voluntarily contributes to the continued development and improvement of the community. Every contribution, regardless of its amount, helps support the work involved in maintaining, expanding, and improving the server.</p>
+<p>However, all donors are reminded that a donation is a contribution toward the community&#x27;s development and should never be treated as a guarantee of ownership, permanent access, special authority, or unrestricted privileges.</p>
+<p><b>DONATE RESPONSIBLY. RESPECT CREATORS. RESPECT MANAGEMENT. SUPPORT DOMINION CITY.</b></p>
+<p><b>DOMINION CITY MANAGEMENT</b></p>
+<p><i>Official Donation Agreement &amp; Terms of Contribution</i></p>
+  </article>
 </div></section>
 
 <style>
@@ -406,7 +533,7 @@ const code=(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `V-${S
 const imgCache={};const loadImg=src=>imgCache[src]||(imgCache[src]=fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).catch(()=>null));
 const checkUser=()=>{const u=userIn.value.trim();const good=UOK(u);
   userIn.setAttribute('aria-invalid',u&&!good?'true':'false');hint.classList.toggle('err',!!u&&!good);
-  hint.textContent=u&&!good?'That doesn\'t look like a Roblox username: use 3–20 letters or numbers, with at most one underscore in the middle.':'Goes on your order image so V knows who to send the skin to.';
+  hint.textContent=u&&!good?'That doesn\'t look like a Roblox username: use 3–20 letters or numbers, with at most one underscore in the middle.':'Goes on your order image so Vincent knows who to send the skin to.';
   return good};
 userIn.addEventListener('input',()=>{checkUser();calc()});
 userIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dlb.click()}});
@@ -445,7 +572,7 @@ async function drawReceipt(){
   const TY=Math.max(y+10,1130);rr(x,'#ffffff',72,TY,W-144,110,18);
   x.fillStyle='#4a5263';x.font='500 24px Inter,sans-serif';x.fillText('Estimated total',104,TY+64);
   x.fillStyle='#07090d';x.font='700 58px "Chakra Petch",sans-serif';x.textAlign='right';x.fillText('₱'+o.tot,W-104,TY+76);x.textAlign='left';
-  x.fillStyle='#9aa6bb';x.font='400 22px Inter,sans-serif';x.fillText('Send this image together with your GCash receipt to V · '+new Date().toLocaleDateString(),72,H-40);
+  x.fillStyle='#9aa6bb';x.font='400 22px Inter,sans-serif';x.fillText('Send this image together with your GCash receipt to Vincent · '+new Date().toLocaleDateString(),72,H-40);
 }
 const calcData=()=>lastCalc;
 let downloadsP=null;const getDl=()=>{try{if(!downloadsP&&window.claude&&window.claude.use)downloadsP=window.claude.use('downloads')}catch(e){}return downloadsP};getDl();
@@ -456,14 +583,14 @@ dlb.addEventListener('click',async()=>{
   const blob=await new Promise(r=>rc.toBlob(r,'image/png'));
   const name=`V-Skins-order-${userIn.value.trim()}.png`;
   const dp=getDl();const d=dp?await Promise.race([dp.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),5000))]):null;
-  if(d){try{await d.save({filename:name,data:blob});ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to V.';return}
+  if(d){try{await d.save({filename:name,data:blob});ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to Vincent.';return}
     catch(e){if(e&&e.code==='declined'){ok.textContent='Download cancelled.';return}if(e&&e.code==='rate_limited'){ok.textContent='Please wait a moment, then try again.';return}}}
-  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to V.';return}
+  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to Vincent.';return}
   const url=URL.createObjectURL(blob);open(url,'Your order image',`@${userIn.value.trim()} · press and hold (or right-click) the image to save it`);
   ok.textContent='Downloads aren\'t available here — save the image from the preview that just opened.';
 });
 
-document.getElementById('qrbtn').addEventListener('click',()=>open('img/gcash.jpg','GCash · Domi - Vin','0928 893 2532 · send your order image together with your GCash receipt'));
+document.getElementById('qrbtn').addEventListener('click',()=>open('img/gcash.jpg','GCash · Domi - Vin','0928 893 2532 · send your order image together with your GCash receipt to Vincent'));
 document.getElementById('copynum').addEventListener('click',async()=>{const m=document.getElementById('numok');try{await navigator.clipboard.writeText('09288932532');m.textContent='Copied'}catch(e){m.textContent='Number: 09288932532'}});
 }
 </script>
