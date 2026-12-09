@@ -136,6 +136,8 @@ body.locked{overflow:hidden}
 @media(max-width:900px){.how-row{grid-template-columns:repeat(2,minmax(0,1fr))}.how-s+.how-s::before{display:none}}
 @media(max-width:400px){.how-s{padding:14px}.how-t{font-size:13px}}
 </style>
+<div class="promobar"><div class="wrap"><b>CHRISTMAS PROMO</b><span>Use code <code>DOMICHRISMAST001</code> for <b>10% off</b> · 1 redeem only · ends Dec 19</span><a href="#order">Use it now →</a></div></div>
+<style>.promobar{background:#ffba26;color:#07090d}.promobar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px);font-size:15px}.promobar code{font:800 15px "Chakra Petch",monospace;background:#07090d;color:#ffba26;padding:3px 8px;border-radius:6px;letter-spacing:.04em}.promobar a{margin-left:auto;color:#07090d;font-weight:800}</style>
 <section class="band how" id="how"><div class="wrap">
   <h2>How to order</h2>
   <div class="how-row">
@@ -287,6 +289,12 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
 .prev{border-radius:10px;overflow:hidden;background:#07090d;border:1px solid #e3e6ec}
 .prev canvas{display:block;width:100%;height:auto}
 .sum .btn{min-height:54px;font-size:17px}
+.promo{display:grid;gap:6px}
+.prow{display:flex;gap:8px}
+#promo{flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px dashed #c9a227;background:#fffaf0;color:#07090d;font-size:16px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#papply{min-height:48px;padding:0 18px;border-radius:10px;border:0;background:#07090d;color:#fff;font-weight:700;cursor:pointer}
+.phint{font-size:13px;color:#5a6273;min-height:18px}.phint.ok{color:#15803d;font-weight:600}.phint.err{color:#b3261e}
+.disc{color:#15803d;font-size:15px;font-weight:600}
 @media(max-width:760px){.builder{grid-template-columns:1fr}}
 </style>
 <section class="band" id="order"><div class="wrap">
@@ -302,8 +310,14 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
     <div class="sum">
       <div style="font-size:14px;color:#4a5263">Estimated total · your order image</div>
       <div class="tot" id="tot">₱350</div>
+      <div class="disc" id="disc" hidden></div>
       <ul id="lines" hidden></ul>
       <div class="prev"><canvas id="rc" width="1080" height="1350" aria-label="Order image preview"></canvas></div>
+      <div class="promo">
+        <label class="f uf" for="promo">Promo code</label>
+        <div class="prow"><input id="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Enter code"><button id="papply" type="button">Apply</button></div>
+        <div class="phint" id="phint" aria-live="polite"></div>
+      </div>
       <label class="f uf">Your Roblox username<input id="user" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="e.g. Builderman_99" aria-describedby="userhint"></label>
       <div class="hint" id="userhint">Goes on your order image so Vincent knows who to send the skin to.</div>
       <div class="ok" id="ok" aria-live="polite"></div>
@@ -567,6 +581,7 @@ cgrid.addEventListener('click',e=>{
   if(picked===i){picked=null;crender();drawBar();return}
   picked=i;carSel.value=i;setCarTier();setKind('car');calc();drawBar()});
 let lastCalc=null,drawT=0;
+const PROMO={code:'DOMICHRISMAST001',pct:10,expires:Date.UTC(2026,11,19,16,0,0),active:false};
 const A=[['Custom SFX',150,'gun'],['Random SFX',100,'gun'],['Additional gun aura',100,'gun'],['Additional gun trail',50,'gun'],['Custom neon lights',150,'car'],['Custom wings',100,'car'],['Custom car sounds / rev',250,'car']];
 const sel=document.getElementById('skin'),ad=document.getElementById('addons');
 const gunOpts=Object.entries(T).map(([k,t])=>`<optgroup label="${t.name}">${t.items.map((n,i)=>`<option value="${k}:${i}">${esc(n)}</option>`).join('')}</optgroup>`).join('')+
@@ -585,10 +600,13 @@ const calc=()=>{
   else if(v==='custom')meta={title:'Fully custom gun skin',sub:'Custom design',img:null}
   else{const[k,i]=v.split(':');meta={title:T[k].items[+i],sub:`${tier} gun skin`,img:img(k,+i)}}
   ad.querySelectorAll('input:checked').forEach(c=>{const a=A[+c.dataset.a];L.push([a[0],a[1]])});
-  const tot=L.reduce((s,l)=>s+l[1],0);
+  const sub=L.reduce((s,l)=>s+l[1],0);
+  let off=0;if(PROMO.active){off=Math.round(sub*PROMO.pct/100);L.push([`Promo ${PROMO.code} (${PROMO.pct}% off)`,-off])}
+  const tot=sub-off;
+  const dEl=document.getElementById('disc');if(off){dEl.hidden=false;dEl.textContent=`You save ₱${off} with ${PROMO.code}`}else dEl.hidden=true;
   document.getElementById('tot').textContent='₱'+tot+(v==='custom'?'+':'');
-  document.getElementById('lines').innerHTML=L.map(l=>`<li><span>${esc(l[0])}</span><b>${l[1]}</b></li>`).join('');
-  lastCalc={L,tot:tot+(v==='custom'?'+':''),meta,tier};queueDraw();
+  document.getElementById('lines').innerHTML=L.map(l=>`<li><span>${esc(l[0])}</span><b>${l[1]<0?'−₱'+(-l[1]):'₱'+l[1]}</b></li>`).join('');
+  lastCalc={L,tot:tot+(v==='custom'?'+':''),meta,tier,promo:off?PROMO.code:null};queueDraw();
   return lastCalc;
 };
 function setCarTier(){const c=CARS[+carSel.value];sel.innerHTML=`<option value="${c.tk}">${tierLabel(c.tk)} car skin (${esc(c.g==='Sports'?'Sports & JDM':c.g)} class)</option>`;sel.disabled=true}
@@ -613,7 +631,7 @@ function queueDraw(){clearTimeout(drawT);drawT=setTimeout(drawReceipt,120)}
 const rr=(x,c,X,Y,W,H,R)=>{x.beginPath();x.roundRect(X,Y,W,H,R);if(c){x.fillStyle=c;x.fill()}};
 const fit=(x,t,maxW)=>{if(x.measureText(t).width<=maxW)return t;while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'};
 async function drawReceipt(){
-  const o=calcData();const u=userIn.value.trim();const W=1080;const _TY=Math.max(428+420+178+48*o.L.length+10,1130);const H=Math.max(1350,_TY+110+150);if(rc.height!==H)rc.height=H;const x=rc.getContext('2d');
+  const o=calcData();const u=userIn.value.trim();const W=1080;const _TY=Math.max(428+420+178+48*o.L.length+10,1130);const H=Math.max(1350,_TY+110+190);if(rc.height!==H)rc.height=H;const x=rc.getContext('2d');
   try{await Promise.all([document.fonts.load('700 64px "Chakra Petch"'),document.fonts.load('600 30px Inter'),document.fonts.load('400 26px Inter')])}catch(e){}
   const pic=o.meta.img?await loadImg(o.meta.img):null;
   x.fillStyle='#07090d';x.fillRect(0,0,W,H);
@@ -638,7 +656,7 @@ async function drawReceipt(){
   // lines
   let y=PY+PH+178;x.font='400 26px Inter,sans-serif';
   o.L.forEach((l,i)=>{x.strokeStyle='#1f2a3f';x.beginPath();x.moveTo(72,y-34);x.lineTo(W-72,y-34);x.stroke();
-    x.fillStyle=i?'#c9d2e3':'#fff';x.textAlign='left';x.fillText(fit(x,i?l[0]:(o.tier+' skin'+(kind==='car'?' (car)':' (gun)')),W-340),72,y);x.textAlign='right';x.fillText('₱'+l[1],W-72,y);x.textAlign='left';y+=48});
+    x.fillStyle=l[1]<0?'#4ade80':(i?'#c9d2e3':'#fff');x.textAlign='left';x.fillText(fit(x,i?l[0]:(o.tier+' skin'+(kind==='car'?' (car)':' (gun)')),W-340),72,y);x.textAlign='right';x.fillText(l[1]<0?'−₱'+(-l[1]):'₱'+l[1],W-72,y);x.textAlign='left';y+=48});
   // total
   const TY=Math.max(y+10,1130);rr(x,'#ffffff',72,TY,W-144,110,18);
   x.fillStyle='#4a5263';x.font='500 24px Inter,sans-serif';x.fillText('Estimated total',104,TY+64);
@@ -648,6 +666,7 @@ async function drawReceipt(){
   x.strokeStyle='#07090d';x.lineWidth=4;x.beginPath();x.moveTo(79,AY-9);x.lineTo(85,AY-2);x.lineTo(96,AY-16);x.stroke();
   x.font='600 24px Inter,sans-serif';x.fillStyle='#fff';x.textAlign='left';
   x.fillText(fit(x,(u?'@'+u:'This user')+' agrees to the Terms and Regulations of Dominion City',W-190),116,AY);
+  if(o.promo){x.fillStyle='#4ade80';x.font='600 22px Inter,sans-serif';x.fillText('Promo '+o.promo+' · 10% off · single-use, valid until Dec 19, 2026',72,AY+40)}
   x.fillStyle='#9aa6bb';x.font='400 22px Inter,sans-serif';x.fillText('Send this image together with your GCash receipt to Vincent · '+new Date().toLocaleDateString(),72,H-40);
 }
 const calcData=()=>lastCalc;
@@ -659,9 +678,9 @@ dlb.addEventListener('click',async()=>{
   const blob=await new Promise(r=>rc.toBlob(r,'image/png'));
   const name=`V-Skins-order-${userIn.value.trim()}.png`;
   const dp=getDl();const d=dp?await Promise.race([dp.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),5000))]):null;
-  if(d){try{await d.save({filename:name,data:blob});ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to Vincent.';return}
+  if(d){try{await d.save({filename:name,data:blob});window.__markPromoUsed&&window.__markPromoUsed();ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to Vincent.';return}
     catch(e){if(e&&e.code==='declined'){ok.textContent='Download cancelled.';return}if(e&&e.code==='rate_limited'){ok.textContent='Please wait a moment, then try again.';return}}}
-  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to Vincent.';return}
+  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();window.__markPromoUsed&&window.__markPromoUsed();ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to Vincent.';return}
   const url=URL.createObjectURL(blob);open(url,'Your order image',`@${userIn.value.trim()} · press and hold (or right-click) the image to save it`);
   ok.textContent='Downloads aren\'t available here — save the image from the preview that just opened.';
 });
@@ -669,6 +688,21 @@ dlb.addEventListener('click',async()=>{
 document.getElementById('qrbtn').addEventListener('click',()=>open('img/gcash.jpg','GCash · Domi - Vin','0928 893 2532 · send your order image together with your GCash receipt to Vincent'));
 document.getElementById('copynum').addEventListener('click',async()=>{const m=document.getElementById('numok');try{await navigator.clipboard.writeText('09288932532');m.textContent='Copied'}catch(e){m.textContent='Number: 09288932532'}});
 
+// ===== promo code =====
+(()=>{const inp=document.getElementById('promo'),btn=document.getElementById('papply'),h=document.getElementById('phint');
+  const USED='vpromo_used_'+PROMO.code;
+  const used=()=>{try{return !!localStorage.getItem(USED)}catch(e){return false}};
+  const set=(t,c)=>{h.textContent=t;h.className='phint'+(c?' '+c:'')};
+  const apply=()=>{const v=inp.value.trim().toUpperCase();
+    if(!v){PROMO.active=false;set('');calc();return}
+    if(v!==PROMO.code){PROMO.active=false;set('That code isn\'t valid.','err');calc();return}
+    if(Date.now()>=PROMO.expires){PROMO.active=false;set('This code has expired.','err');calc();return}
+    if(used()){PROMO.active=false;set('This code was already redeemed on this device.','err');calc();return}
+    PROMO.active=true;set(`Code applied: ${PROMO.pct}% off · 1 redeem only · ends Dec 19`,'ok');calc()};
+  btn.addEventListener('click',apply);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
+  inp.addEventListener('input',()=>{if(PROMO.active){PROMO.active=false;set('');calc()}});
+  window.__markPromoUsed=()=>{if(PROMO.active){try{localStorage.setItem(USED,new Date().toISOString())}catch(e){}}};
+})();
 // ===== terms gate =====
 (()=>{const gate=document.getElementById('gate'),chk=document.getElementById('gagree'),btn=document.getElementById('genter');
   const KEY='vterms_v1';let agreed=false;try{agreed=!!localStorage.getItem(KEY)}catch(e){}
