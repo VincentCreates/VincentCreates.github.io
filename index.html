@@ -31,7 +31,7 @@ button,select{font:inherit}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:20;background:rgba(7,9,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:#07090d;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 18px "Chakra Petch",sans-serif}
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
@@ -63,7 +63,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .mono{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
 .mono svg{width:100%;height:100%;filter:drop-shadow(0 30px 60px rgba(120,170,255,.18))}
 .mono .ring{position:absolute;inset:-6%;border:1px solid var(--line);border-radius:50%}
-.mono .ring+.ring{inset:6%;border-style:dashed;animation:spin 60s linear infinite}
+.mono .ring+.ring{inset:6%;border-style:dashed}
 @keyframes spin{to{transform:rotate(360deg)}}
 .mono rect{animation:rise .6s ease-out backwards}
 @keyframes rise{from{opacity:0;transform:translateY(.6px)}}
@@ -92,9 +92,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .search{margin-left:auto;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;width:min(260px,100%)}
 .tierline{color:var(--mute);margin:0 0 18px;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:14px}.card .meta{padding:10px}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:#3b4d70}
-.card .img{aspect-ratio:16/10;background:#0a0d14 center/contain no-repeat}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:#3b4d70}}
+.card .img{aspect-ratio:16/10;background:#0a0d14;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .img img{max-width:100%;max-height:100%;object-fit:contain}
 .card .meta{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;align-items:baseline}
 .card h3{font-size:16px;font-weight:600}
 .card .n{color:var(--mute);font-size:13px;white-space:nowrap}
@@ -160,7 +162,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .ccard:hover{transform:none;border-color:#33425e;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 14px 34px rgba(0,0,0,.45)}
 .cimg{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#0a0e16;overflow:hidden;cursor:zoom-in;flex:none}
 .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.ccard:hover .cimg img{transform:scale(1.06)}
+@media(hover:hover){.ccard:hover .cimg img{transform:scale(1.06)}}
 .cimg .tagf{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:6px;background:rgba(7,9,13,.72);border:1px solid rgba(207,227,255,.25);color:var(--acc);font-size:11px;font-weight:600;letter-spacing:.02em}
 .cbody{display:flex;flex-direction:column;flex:1;padding:14px 14px 14px;gap:4px}
 .cbody h3{font:600 16px/1.25 "Chakra Petch",Inter,sans-serif;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;overflow-wrap:anywhere}
@@ -277,7 +279,7 @@ const render=()=>{
   const t=T[cur],f=q.value.trim().toLowerCase();
   tl.textContent=`${t.name} — ${t.items.length} skins · Gun ₱${t.gun} · Car ₱${t.car}`;
   const html=t.items.map((n,i)=>({n,i})).filter(o=>o.n.toLowerCase().includes(f)).map(({n,i})=>
-    `<button class="card" data-i="${i}"><div class="img" style="background-image:url(${img(cur,i)})"></div><div class="meta"><h3>${esc(n)}</h3><span class="n">#${i+1}</span></div></button>`).join('');
+    `<button class="card" data-i="${i}"><div class="img"><img src="${img(cur,i)}" alt="" loading="lazy" decoding="async"></div><div class="meta"><h3>${esc(n)}</h3><span class="n">#${i+1}</span></div></button>`).join('');
   grid.innerHTML=html||'<p class="empty">No skin with that name in this tier.</p>';
 };
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
@@ -299,7 +301,7 @@ const CARS=[
 ["Toyota Vios","Sedan"],["Toyota Innova Zenix","MPV"],["Toyota Fortuner","SUV"],["Ford Everest","SUV"],["Isuzu D-Max","Pickup"],["Mitsubishi Xpander","MPV"],["Nissan Navara","Pickup"],["Mazda RX-7 FD","Sports"],["Nissan Skyline R34","JDM"],["Toyota Supra MK4","JDM"],["BMW M4 Competition","Performance"],["Audi RS7","Luxury sedan"],["Mercedes-AMG C63","Performance"],["Range Rover Vogue","Luxury SUV"],["Lexus LM 350","Luxury MPV"],["Cadillac CT5-V","Performance"],["Dodge Durango SRT","SUV"],["Jeep Wrangler Rubicon","Off-road"],["Chevrolet Camaro ZL1","Muscle"],["Lamborghini Aventador","Supercar"],
 ["Toyota Fortuner","SUV"],["Toyota Camry","Sedan"],["Toyota Hilux","Pickup"],["Mitsubishi Montero","SUV"],["Ford Ranger Raptor","Pickup"],["Nissan GT-R R35","Sports"],["Toyota Supra MK5","Sports"],["Honda Civic Type R","Sports"],["BMW M5 Competition","Performance"],["Mercedes-Benz G63 AMG","Luxury SUV"],["Lamborghini Huracán EVO","Supercar"],["Ferrari 488 GTB","Supercar"],["Porsche 911 GT3 RS","Sports"],["Dodge Charger SRT","Muscle"],["Dodge Challenger SRT","Muscle"],["Chevrolet Corvette C8","Sports"],["Range Rover Sport","Luxury SUV"],["Lexus LX 600","Luxury SUV"],["Cadillac Escalade","Luxury SUV"],["McLaren 720S","Supercar"],
 ["Lamborghini Aventador LP700-4","Supercar",1],["Lamborghini Huracán EVO","Supercar",1],["Ferrari 488 GTB","Supercar",1],["Ferrari F8 Tributo","Supercar",1],["McLaren 720S","Supercar",1],["McLaren P1","Supercar",1],["Porsche 911 GT3 RS (992)","Supercar",1],["Porsche 918 Spyder","Supercar",1],["Bugatti Chiron","Supercar",1],["Bugatti Veyron","Supercar",1],["Nissan GT-R R35 Nismo","Supercar",1],["Toyota Supra MK5 GR","Supercar",1],["BMW M8 Competition","Supercar",1],["BMW i8","Supercar",1],["Audi R8 V10","Supercar",1],["Audi RS7 Sportback","Supercar",1],["Chevrolet Corvette C8","Supercar",1],["Dodge Challenger SRT Hellcat","Supercar",1],["Ford Mustang Shelby GT500","Supercar",1],["Koenigsegg Jesko","Supercar",1]
-].map((c,i)=>({n:c[0],t:c[1],free:!!c[2],img:`img/c${Math.floor(i/20)+1}_${String(i%20+1).padStart(2,'0')}.jpg`,
+].map((c,i)=>({n:c[0],t:c[1],free:!!c[2],img:`img/c${Math.floor(i/20)+1}_${String(i%20+1).padStart(2,'0')}.jpg`,thumb:`img/t/c${Math.floor(i/20)+1}_${String(i%20+1).padStart(2,'0')}.jpg`,
   g:/Supercar/.test(c[1])?'Supercar':/Luxury/.test(c[1])?'Luxury':/Sports|JDM|Performance|Muscle/.test(c[1])?'Sports':'Everyday'}));
 const cgrid=document.getElementById('cgrid'),cq=document.getElementById('cq'),carSel=document.getElementById('car');
 let cg='all',picked=null;
@@ -309,7 +311,7 @@ const drawBar=()=>{if(picked===null){pickbar.hidden=true;return}pickbar.hidden=f
 const crender=()=>{const f=cq.value.trim().toLowerCase();
   const h=CARS.map((c,i)=>({c,i})).filter(({c})=>(cg==='all'||c.g===cg)&&(c.n+' '+c.t).toLowerCase().includes(f)).map(({c,i})=>{const on=picked===i;
    return `<article class="card ccard${on?' sel':''}" data-i="${i}">
-   <button class="cimg" data-z="${i}" aria-label="View ${esc(c.n)} larger"><img src="${c.img}" alt="${esc(c.n)}" loading="lazy" decoding="async" width="960" height="600" onerror="this.onerror=null;this.src=FALLBACK">${c.free?'<span class="tagf">Free model</span>':''}</button>
+   <button class="cimg" data-z="${i}" aria-label="View ${esc(c.n)} larger"><img src="${c.thumb}" alt="${esc(c.n)}" loading="lazy" decoding="async" width="560" height="350" onerror="this.onerror=null;this.src=FALLBACK">${c.free?'<span class="tagf">Free model</span>':''}</button>
    <div class="cbody"><div class="ctype">${esc(c.t)}</div><h3 title="${esc(c.n)}">${esc(c.n)}</h3><div class="cfrom">Skins from <b>₱750</b></div>
    <button class="pick" data-p="${i}" aria-pressed="${on}">${on?'✓ Selected':'Pick this car'}</button></div></article>`}).join('');
   cgrid.innerHTML=h||'<p class="empty">No car matches that.</p>'};
