@@ -37,7 +37,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
 .links a:hover{color:var(--ink);background:var(--panel)}
-@media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}.brand{font-size:16px;flex:none}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.links a{padding:10px 9px;font-size:14px;white-space:nowrap}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;gap:8px;padding-block:8px}.brand{font-size:16px;flex:none}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.links a{padding:10px 7px;font-size:13px;white-space:nowrap}}
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 7 7"><use href="#vmark"/></svg>V Skins</a>
@@ -52,7 +52,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .hero{position:relative;background:radial-gradient(ellipse at 75% 40%,#16233b 0%,#0a0f19 45%,var(--bg) 75%);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 120px,rgba(255,255,255,.025) 120px 240px)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(78vh,620px)}
-.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1{font-size:clamp(36px,5.4vw,62px);letter-spacing:.01em}
+.hero h1 .by{display:block;margin-top:14px;font-size:clamp(16px,1.9vw,22px);letter-spacing:.08em;color:var(--acc)}
 .hero p{font-size:18px;color:var(--mute);max-width:46ch;margin:18px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer}
@@ -71,8 +72,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 </style>
 <header class="band hero" id="top"><div class="wrap">
   <div>
-    <h1>Custom gun &amp; car skins for Dominion City RP</h1>
-    <p>Minimal, moderate and epic gun skins, car skins, gang gear and fully custom work — all made by Vincent.</p>
+    <h1>PREMIUM CUSTOMIZED SKINS<span class="by">BY VINCENT RONALD BENISON</span></h1>
+    <p>Custom gun &amp; car skins for Dominion City RP — minimal, moderate, epic and fully custom work.</p>
     <div class="cta"><a class="btn pri" href="#skins">Browse skins</a><a class="btn" href="#prices">See prices</a></div>
     <div class="stats"><div><b>65</b><span>gun skins</span></div><div><b>3</b><span>design tiers</span></div><div><b>60</b><span>cars to pick</span></div></div>
   </div>
