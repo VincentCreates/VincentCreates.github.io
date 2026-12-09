@@ -41,7 +41,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 </style>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 7 7"><use href="#vmark"/></svg>V Skins</a>
-  <div class="links"><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a></div>
+  <div class="links"><a href="#skins">Gun skins</a><a href="#prices">Prices</a><a href="#cars">Cars</a><a href="#order">Order</a><a href="#pay">Pay</a></div>
 </div></nav>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -245,6 +245,50 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
       <div class="hint" id="userhint">Goes on your order image so V knows who to send the skin to.</div>
       <div class="ok" id="ok" aria-live="polite"></div>
       <button class="btn" id="dl">Download order image</button>
+      <div style="font-size:13px;color:#5a6273">Next: pay by <a href="#pay" style="color:#0b5bd3">GCash</a>, then send this image <b>together with your GCash receipt</b> to V.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#pay{background:#0b1220;border-top:1px solid var(--line)}
+.paygrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.qr{display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0057e7;cursor:zoom-in;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.qr img{display:block;width:100%;height:auto}
+.ifnum{margin-top:12px;text-align:center;font:600 18px "Chakra Petch",Inter,sans-serif;color:var(--mute)}.ifnum b{color:#fff;letter-spacing:.03em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
+.steps li{position:relative;padding:16px 18px 16px 58px;background:var(--panel);border:1px solid var(--line);border-radius:14px;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:#fff;color:#07090d;font:700 15px/28px "Chakra Petch",sans-serif;text-align:center}
+.steps b{display:block;font:600 17px "Chakra Petch",Inter,sans-serif;margin-bottom:2px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.num{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.num span{font:700 22px "Chakra Petch",sans-serif;letter-spacing:.02em;white-space:nowrap}
+.num button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #2a3650;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.remind{margin-top:16px;padding:16px 18px;border-radius:14px;background:#fff;color:#07090d;display:flex;gap:14px;align-items:flex-start}
+.remind svg{flex:none;margin-top:2px}
+.remind b{display:block;font:700 18px "Chakra Petch",Inter,sans-serif;margin-bottom:2px}
+.remind p{margin:0;font-size:15px;color:#3a4252}
+@media(max-width:760px){.paygrid{grid-template-columns:1fr}.qrcol{max-width:340px;width:100%;margin:0 auto}}
+</style>
+<section class="band" id="pay"><div class="wrap">
+  <h2>Pay with GCash</h2>
+  <p class="lead">After you download your order image, pay the estimated total by GCash.</p>
+  <div class="paygrid">
+    <div class="qrcol">
+    <button class="qr" id="qrbtn" aria-label="View GCash QR code larger"><img src="img/gcash.jpg" alt="GCash QR code for Domi - Vin" width="720" height="1147" loading="lazy"></button>
+    <div class="ifnum">If number: <b>09288932532</b></div>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><b>Download your order image</b><p>Build your order above, type your Roblox username and press Download order image.</p></li>
+        <li><b>Pay by GCash</b><p>Scan the QR code, or send to this number:</p>
+          <div class="num"><span>0928 893 2532</span><button id="copynum">Copy number</button><small id="numok" aria-live="polite" style="color:var(--acc)"></small></div></li>
+        <li><b>Send both images to V</b><p>Send your order image and your GCash receipt together so V can confirm your order.</p></li>
+      </ol>
+      <div class="remind" role="note">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#07090d"/><rect x="11" y="6" width="2" height="8" rx="1" fill="#fff"/><rect x="11" y="16" width="2" height="2" rx="1" fill="#fff"/></svg>
+        <div><b>Reminder: send your order image together with your GCash receipt</b><p>Orders without both images can't be confirmed. Make sure the receipt amount matches your order total.</p></div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -401,7 +445,7 @@ async function drawReceipt(){
   const TY=Math.max(y+10,1130);rr(x,'#ffffff',72,TY,W-144,110,18);
   x.fillStyle='#4a5263';x.font='500 24px Inter,sans-serif';x.fillText('Estimated total',104,TY+64);
   x.fillStyle='#07090d';x.font='700 58px "Chakra Petch",sans-serif';x.textAlign='right';x.fillText('₱'+o.tot,W-104,TY+76);x.textAlign='left';
-  x.fillStyle='#9aa6bb';x.font='400 22px Inter,sans-serif';x.fillText('Send this image to V to confirm your order · '+new Date().toLocaleDateString(),72,H-40);
+  x.fillStyle='#9aa6bb';x.font='400 22px Inter,sans-serif';x.fillText('Send this image together with your GCash receipt to V · '+new Date().toLocaleDateString(),72,H-40);
 }
 const calcData=()=>lastCalc;
 let downloadsP=null;const getDl=()=>{try{if(!downloadsP&&window.claude&&window.claude.use)downloadsP=window.claude.use('downloads')}catch(e){}return downloadsP};getDl();
@@ -412,13 +456,15 @@ dlb.addEventListener('click',async()=>{
   const blob=await new Promise(r=>rc.toBlob(r,'image/png'));
   const name=`V-Skins-order-${userIn.value.trim()}.png`;
   const dp=getDl();const d=dp?await Promise.race([dp.catch(()=>null),new Promise(r=>setTimeout(()=>r(null),5000))]):null;
-  if(d){try{await d.save({filename:name,data:blob});ok.textContent='Saved. Send the image to V to confirm your order.';return}
+  if(d){try{await d.save({filename:name,data:blob});ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to V.';return}
     catch(e){if(e&&e.code==='declined'){ok.textContent='Download cancelled.';return}if(e&&e.code==='rate_limited'){ok.textContent='Please wait a moment, then try again.';return}}}
-  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();ok.textContent='Saved. Send the image to V to confirm your order.';return}
+  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();ok.textContent='Saved. Now pay by GCash below, then send this image together with your GCash receipt to V.';return}
   const url=URL.createObjectURL(blob);open(url,'Your order image',`@${userIn.value.trim()} · press and hold (or right-click) the image to save it`);
   ok.textContent='Downloads aren\'t available here — save the image from the preview that just opened.';
 });
 
+document.getElementById('qrbtn').addEventListener('click',()=>open('img/gcash.jpg','GCash · Domi - Vin','0928 893 2532 · send your order image together with your GCash receipt'));
+document.getElementById('copynum').addEventListener('click',async()=>{const m=document.getElementById('numok');try{await navigator.clipboard.writeText('09288932532');m.textContent='Copied'}catch(e){m.textContent='Number: 09288932532'}});
 }
 </script>
 </body>
