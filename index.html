@@ -581,7 +581,8 @@ cgrid.addEventListener('click',e=>{
   if(picked===i){picked=null;crender();drawBar();return}
   picked=i;carSel.value=i;setCarTier();setKind('car');calc();drawBar()});
 let lastCalc=null,drawT=0;
-const PROMO={code:'DOMICHRISMAST001',pct:10,expires:Date.UTC(2026,11,19,16,0,0),active:false};
+const PROMO={code:'DOMICHRISMAST001',pct:10,expires:Date.UTC(2026,11,19,16,0,0),active:false,note:''};
+const GIFT_H=["4b26701a656946052f6d13fd6c623c8e2dae5ede271bc711683dc831be7f09ae", "3e8d5c325bce6856f429e1cc05822eda37b20a2ac7fddd9fcec3cc524c0faf85", "9fac902d967b566d893964f4cbb94eaf6d2a0b7ebf966525058baac07d11ec6a", "c7d203b3ccfba7a9203a5c4fea66ae98ee3d48437a66e0b28e268f551a9d178f", "010f4bee61847c165207eca8a9b3121e9e202f212baba4511c80df38b943aeec", "1d8f7b05ef2877e2b01580b0201b0902d2736a9f29947b3a94a887c3ecdcb526", "3c3aca2d79dd5d4ec588f45ceb340b7dda593368e954709054eff210d32a1e86", "67bf282fdb2ae85b607fa6e999f8529fc8d2383012f15fb1092671b1f1d1b02e", "392f90884e5b6269351277f2b99aea227d9c8757cca1e352f69cbadbc5360db5", "6d7ffd5d93e62c6acf157e8c198a5a3756731b6fbe82105151e0bfb27add38a6"];
 const A=[['Custom SFX',150,'gun'],['Random SFX',100,'gun'],['Additional gun aura',100,'gun'],['Additional gun trail',50,'gun'],['Custom neon lights',150,'car'],['Custom wings',100,'car'],['Custom car sounds / rev',250,'car']];
 const sel=document.getElementById('skin'),ad=document.getElementById('addons');
 const gunOpts=Object.entries(T).map(([k,t])=>`<optgroup label="${t.name}">${t.items.map((n,i)=>`<option value="${k}:${i}">${esc(n)}</option>`).join('')}</optgroup>`).join('')+
@@ -666,7 +667,7 @@ async function drawReceipt(){
   x.strokeStyle='#07090d';x.lineWidth=4;x.beginPath();x.moveTo(79,AY-9);x.lineTo(85,AY-2);x.lineTo(96,AY-16);x.stroke();
   x.font='600 24px Inter,sans-serif';x.fillStyle='#fff';x.textAlign='left';
   x.fillText(fit(x,(u?'@'+u:'This user')+' agrees to the Terms and Regulations of Dominion City',W-190),116,AY);
-  if(o.promo){x.fillStyle='#4ade80';x.font='600 22px Inter,sans-serif';x.fillText('Promo '+o.promo+' · 10% off · single-use, valid until Dec 19, 2026',72,AY+40)}
+  if(o.promo){x.fillStyle='#4ade80';x.font='600 22px Inter,sans-serif';x.fillText('Promo '+o.promo+' · '+PROMO.note,72,AY+40)}
   x.fillStyle='#9aa6bb';x.font='400 22px Inter,sans-serif';x.fillText('Send this image together with your GCash receipt to Vincent · '+new Date().toLocaleDateString(),72,H-40);
 }
 const calcData=()=>lastCalc;
@@ -690,18 +691,24 @@ document.getElementById('copynum').addEventListener('click',async()=>{const m=do
 
 // ===== promo code =====
 (()=>{const inp=document.getElementById('promo'),btn=document.getElementById('papply'),h=document.getElementById('phint');
-  const USED='vpromo_used_'+PROMO.code;
-  const used=()=>{try{return !!localStorage.getItem(USED)}catch(e){return false}};
+  const MAIN={code:'DOMICHRISMAST001',pct:10,expires:Date.UTC(2026,11,19,16,0,0),note:'10% off · single-use, valid until Dec 19, 2026'};
+  const used=c=>{try{return !!localStorage.getItem('vpromo_used_'+c)}catch(e){return false}};
   const set=(t,c)=>{h.textContent=t;h.className='phint'+(c?' '+c:'')};
-  const apply=()=>{const v=inp.value.trim().toUpperCase();
-    if(!v){PROMO.active=false;set('');calc();return}
-    if(v!==PROMO.code){PROMO.active=false;set('That code isn\'t valid.','err');calc();return}
-    if(Date.now()>=PROMO.expires){PROMO.active=false;set('This code has expired.','err');calc();return}
-    if(used()){PROMO.active=false;set('This code was already redeemed on this device.','err');calc();return}
-    PROMO.active=true;set(`Code applied: ${PROMO.pct}% off · 1 redeem only · ends Dec 19`,'ok');calc()};
+  const off=()=>{PROMO.active=false;calc()};
+  const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const apply=async()=>{const v=inp.value.trim().toUpperCase();
+    if(!v){set('');off();return}
+    let promo=null;
+    if(v===MAIN.code){if(Date.now()>=MAIN.expires){set('This code has expired.','err');off();return}promo=MAIN}
+    else{let hx='';try{hx=await sha(v)}catch(e){}
+      if(GIFT_H.includes(hx))promo={code:v,pct:5,note:'5% off · giveaway code · single-use'}}
+    if(!promo){set('That code isn\'t valid.','err');off();return}
+    if(used(promo.code)){set('This code was already redeemed on this device.','err');off();return}
+    PROMO.code=promo.code;PROMO.pct=promo.pct;PROMO.note=promo.note;PROMO.active=true;
+    set(`Code applied: ${promo.pct}% off · 1 redeem only`+(promo===MAIN?' · ends Dec 19':''),'ok');calc()};
   btn.addEventListener('click',apply);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
-  inp.addEventListener('input',()=>{if(PROMO.active){PROMO.active=false;set('');calc()}});
-  window.__markPromoUsed=()=>{if(PROMO.active){try{localStorage.setItem(USED,new Date().toISOString())}catch(e){}}};
+  inp.addEventListener('input',()=>{if(PROMO.active){set('');off()}});
+  window.__markPromoUsed=()=>{if(PROMO.active){try{localStorage.setItem('vpromo_used_'+PROMO.code,new Date().toISOString())}catch(e){}}};
 })();
 // ===== terms gate =====
 (()=>{const gate=document.getElementById('gate'),chk=document.getElementById('gagree'),btn=document.getElementById('genter');
