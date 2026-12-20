@@ -136,7 +136,8 @@ body.locked{overflow:hidden}
 @media(max-width:900px){.how-row{grid-template-columns:repeat(2,minmax(0,1fr))}.how-s+.how-s::before{display:none}}
 @media(max-width:400px){.how-s{padding:14px}.how-t{font-size:13px}}
 </style>
-<div class="promobar"><div class="wrap"><b>CHRISTMAS PROMO</b><span>Use code <code>DOMICHRISMAST001</code> for <b>10% off</b> · 1 redeem only · ends Dec 19</span><a href="#order">Use it now →</a></div></div>
+<div class="promobar" id="promobar"><div class="wrap"><b>NEW YEAR PROMO</b><span>Use code <code>DOMINEWYEAR2027</code> for <b>10% off</b> · 1 redeem only · last day Jan 1</span><a href="#order">Use it now →</a></div></div>
+<script>try{if(Date.now()>=Date.UTC(2027,0,1,16,0,0))document.getElementById("promobar").remove()}catch(e){}</script>
 <style>.promobar{background:#ffba26;color:#07090d}.promobar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px);font-size:15px}.promobar code{font:800 15px "Chakra Petch",monospace;background:#07090d;color:#ffba26;padding:3px 8px;border-radius:6px;letter-spacing:.04em}.promobar a{margin-left:auto;color:#07090d;font-weight:800}</style>
 <section class="band how" id="how"><div class="wrap">
   <h2>How to order</h2>
@@ -591,7 +592,7 @@ cgrid.addEventListener('click',e=>{
   if(picked===i){picked=null;crender();drawBar();return}
   picked=i;carSel.value=i;setCarTier();setKind('car');calc();drawBar()});
 let lastCalc=null,drawT=0;
-const PROMO={code:'DOMICHRISMAST001',pct:10,expires:Date.UTC(2026,11,19,16,0,0),active:false,note:''};
+const PROMO={code:'DOMINEWYEAR2027',pct:10,expires:Date.UTC(2027,0,1,16,0,0),active:false,note:''};
 const HALF_H=["4918bbdb56c62f9bbc5491e34bb237a0bdbf8df57497771e7d6c48bc57cd60ae", "e239d3de7e0518c29e1588193ba2f529ef751898a3af9d27fcc3b5c6b7d7eb53", "0500575b33197ee9a927341e15a76b8720e0eb52b3fdee058f8ac3cb90c73860", "490fec35b380bcb23a343bcb0ae2f1cc1a86dc1611dad3f3ea54d6e77c0a0de1", "987cc4c9283d91571636b6bcad4cdd98ffd60b29a672cdc02949a86bb37746d8"];
 const GIFT_H=["4b26701a656946052f6d13fd6c623c8e2dae5ede271bc711683dc831be7f09ae", "3e8d5c325bce6856f429e1cc05822eda37b20a2ac7fddd9fcec3cc524c0faf85", "9fac902d967b566d893964f4cbb94eaf6d2a0b7ebf966525058baac07d11ec6a", "c7d203b3ccfba7a9203a5c4fea66ae98ee3d48437a66e0b28e268f551a9d178f", "010f4bee61847c165207eca8a9b3121e9e202f212baba4511c80df38b943aeec", "1d8f7b05ef2877e2b01580b0201b0902d2736a9f29947b3a94a887c3ecdcb526", "3c3aca2d79dd5d4ec588f45ceb340b7dda593368e954709054eff210d32a1e86", "67bf282fdb2ae85b607fa6e999f8529fc8d2383012f15fb1092671b1f1d1b02e", "392f90884e5b6269351277f2b99aea227d9c8757cca1e352f69cbadbc5360db5", "6d7ffd5d93e62c6acf157e8c198a5a3756731b6fbe82105151e0bfb27add38a6"];
 const A=[['Custom SFX',150,'gun'],['Random SFX',100,'gun'],['Additional gun aura',100,'gun'],['Additional gun trail',50,'gun'],['Custom neon lights',150,'car'],['Custom wings',100,'car'],['Custom car sounds / rev',250,'car']];
@@ -702,7 +703,7 @@ document.getElementById('copynum').addEventListener('click',async()=>{const m=do
 
 // ===== promo code =====
 (()=>{const inp=document.getElementById('promo'),btn=document.getElementById('papply'),h=document.getElementById('phint');
-  const MAIN={code:'DOMICHRISMAST001',pct:10,expires:Date.UTC(2026,11,19,16,0,0),note:'10% off · single-use, valid until Dec 19, 2026'};
+  const MAIN={code:'DOMINEWYEAR2027',pct:10,expires:Date.UTC(2027,0,1,16,0,0),note:'10% off · New Year promo · single-use, valid until Jan 1, 2027'};
   const used=c=>{try{return !!localStorage.getItem('vpromo_used_'+c)}catch(e){return false}};
   const set=(t,c)=>{h.textContent=t;h.className='phint'+(c?' '+c:'')};
   const off=()=>{PROMO.active=false;calc()};
@@ -718,7 +719,7 @@ document.getElementById('copynum').addEventListener('click',async()=>{const m=do
     if(!promo){set('That code isn\'t valid.','err');off();return}
     if(used(promo.code)){set('This code was already redeemed on this device.','err');off();return}
     PROMO.code=promo.code;PROMO.pct=promo.pct;PROMO.note=promo.note;PROMO.active=true;
-    set(`Code applied: ${promo.pct}% off · 1 redeem only`+(promo===MAIN?' · ends Dec 19':promo.half?' · ends Jan 20, 2027':''),'ok');calc()};
+    set(`Code applied: ${promo.pct}% off · 1 redeem only`+(promo===MAIN?' · last day Jan 1':promo.half?' · ends Jan 20, 2027':''),'ok');calc()};
   btn.addEventListener('click',apply);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
   inp.addEventListener('input',()=>{if(PROMO.active){set('');off()}});
   window.__markPromoUsed=()=>{if(PROMO.active){try{localStorage.setItem('vpromo_used_'+PROMO.code,new Date().toISOString())}catch(e){}}};
