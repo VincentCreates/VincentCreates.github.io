@@ -143,7 +143,7 @@ body.locked{overflow:hidden}
   <div class="how-row">
     <a class="how-s" href="#skins"><span class="how-n">1</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Pick a skin or car</b><span class="how-t">Browse gun skins or choose a car. Each car class has its own skin tier.</span><span class="how-go">Browse skins →</span></a>
     <a class="how-s" href="#order"><span class="how-n">2</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 18h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Download your order</b><span class="how-t">Add extras, type your Roblox username and download your order image.</span><span class="how-go">Build order →</span></a>
-    <a class="how-s" href="#pay"><span class="how-n">3</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Pay with GCash</b><span class="how-t">Scan the QR code or send to 0928 893 2532. Keep your receipt.</span><span class="how-go">Pay now →</span></a>
+    <a class="how-s gc-open" href="#pay"><span class="how-n">3</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Pay with GCash</b><span class="how-t">Scan the QR code or send to 0928 893 2532. Keep your receipt.</span><span class="how-go">Pay now →</span></a>
     <a class="how-s dc3" href="https://discord.com/users/1025787699803734157" target="_blank" rel="noopener"><span class="how-n">4</span><span class="how-i"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 5l-5 15-3-6-8-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m12 14 8-9" stroke="currentColor" stroke-width="1.8"/></svg></span><b>Send to Vincent</b><span class="how-t">Message your order image and GCash receipt together on Discord.</span><span class="how-go">Open Discord →</span></a>
   </div>
 </div></section>
@@ -345,6 +345,12 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
 .dc{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin-top:12px;padding:0 18px;border-radius:10px;background:#5865f2;color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
 .dc:hover{background:#4752c4}
 .dc2{width:100%;margin-top:0}
+.gcrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.gcbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;background:#007dfe;color:#fff;font-weight:700;text-decoration:none}
+.gcbtn:hover{background:#0068d6}
+.gcbtn2{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid #2a3650;color:var(--ink);font-weight:600;text-decoration:none}
+.gcamt{margin-top:8px;font-size:15px;color:var(--mute)}.gcamt b{color:#ffba26;font:700 18px "Chakra Petch",sans-serif}
+.gchint{margin-top:10px;font-size:14px;color:var(--mute);line-height:1.5}.gchint b{color:#fff}.gchint.warn{color:#ffba26}
 .remind{margin-top:16px;padding:16px 18px;border-radius:14px;background:#fff;color:#07090d;display:flex;gap:14px;align-items:flex-start}
 .remind svg{flex:none;margin-top:2px}
 .remind b{display:block;font:700 18px "Chakra Petch",Inter,sans-serif;margin-bottom:2px}
@@ -363,7 +369,11 @@ select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--
       <ol class="steps">
         <li><b>Download your order image</b><p>Build your order above, type your Roblox username and press Download order image.</p></li>
         <li><b>Pay by GCash</b><p>Scan the QR code, or send to this number:</p>
-          <div class="num"><span>0928 893 2532</span><button id="copynum">Copy number</button><small id="numok" aria-live="polite" style="color:var(--acc)"></small></div></li>
+          <div class="num"><span>0928 893 2532</span><button id="copynum">Copy number</button><small id="numok" aria-live="polite" style="color:var(--acc)"></small></div>
+          <div class="gcrow"><a class="gcbtn gc-open" href="#pay"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 9.2A4.2 4.2 0 1 0 16 13h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Open GCash</a>
+          <a class="gcbtn2" id="saveqr" href="img/gcash.jpg" download="GCash-QR-Domi-Vin.jpg">Save QR code</a></div>
+          <div class="gchint" id="gchint" aria-live="polite">In GCash: tap <b>Pay QR → Upload QR</b> and pick the saved QR, or use <b>Send Money</b> to the number above.</div>
+          <div class="gcamt">Amount to pay: <b id="payamt">₱350</b></div></li>
         <li><b>Send both images to Vincent</b><p>Send your order image and your GCash receipt together so Vincent can confirm your order.</p><a class="dc" href="https://discord.com/users/1025787699803734157" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1L18 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.7-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Send to Vincent on Discord</a></li>
       </ol>
       <div class="remind" role="note">
@@ -608,7 +618,7 @@ const calc=()=>{
   const dEl=document.getElementById('disc');if(off){dEl.hidden=false;dEl.textContent=`You save ₱${off} with ${PROMO.code}`}else dEl.hidden=true;
   document.getElementById('tot').textContent='₱'+tot+(v==='custom'?'+':'');
   document.getElementById('lines').innerHTML=L.map(l=>`<li><span>${esc(l[0])}</span><b>${l[1]<0?'−₱'+(-l[1]):'₱'+l[1]}</b></li>`).join('');
-  lastCalc={L,tot:tot+(v==='custom'?'+':''),meta,tier,promo:off?PROMO.code:null};queueDraw();
+  lastCalc={L,tot:tot+(v==='custom'?'+':''),meta,tier,promo:off?PROMO.code:null};{const pa=document.getElementById('payamt');if(pa)pa.textContent='₱'+lastCalc.tot}queueDraw();
   return lastCalc;
 };
 function setCarTier(){const c=CARS[+carSel.value];sel.innerHTML=`<option value="${c.tk}">${tierLabel(c.tk)} car skin (${esc(c.g==='Sports'?'Sports & JDM':c.g)} class)</option>`;sel.disabled=true}
@@ -712,6 +722,17 @@ document.getElementById('copynum').addEventListener('click',async()=>{const m=do
   btn.addEventListener('click',apply);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();apply()}});
   inp.addEventListener('input',()=>{if(PROMO.active){set('');off()}});
   window.__markPromoUsed=()=>{if(PROMO.active){try{localStorage.setItem('vpromo_used_'+PROMO.code,new Date().toISOString())}catch(e){}}};
+})();
+// ===== open GCash =====
+(()=>{const hint=document.getElementById('gchint');const base=hint?hint.innerHTML:'';
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+  document.querySelectorAll('.gc-open').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();document.getElementById('pay').scrollIntoView({behavior:'smooth'});
+    if(!mobile){if(hint){hint.classList.add('warn');hint.innerHTML='GCash opens on phones only. On this computer, scan the QR with your phone\'s GCash, or send to 0928 893 2532.'}return}
+    let left=false;const onHide=()=>{left=true};document.addEventListener('visibilitychange',onHide,{once:true});
+    location.href='gcash://';
+    setTimeout(()=>{if(!left&&!document.hidden&&hint){hint.classList.add('warn');hint.innerHTML='Couldn\'t open GCash. Make sure the GCash app is installed (<a href="https://play.google.com/store/apps/details?id=com.globe.gcash.android" target="_blank" rel="noopener" style="color:#ffba26">Google Play</a>, or search “GCash” in the App Store), then try again.'}},1800);
+  }));
 })();
 // ===== terms gate =====
 (()=>{const gate=document.getElementById('gate'),chk=document.getElementById('gagree'),btn=document.getElementById('genter');
